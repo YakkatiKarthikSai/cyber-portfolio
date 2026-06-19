@@ -214,7 +214,7 @@ export default function Hero() {
           </a>
 
           <a
-            href="/resume.pdf"
+            href="/Karthik_Sai_Yakkati_Resume.pdf"
             className="
             border
             border-green-500
