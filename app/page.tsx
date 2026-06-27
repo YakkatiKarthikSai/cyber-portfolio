@@ -1,66 +1,54 @@
-import Navbar from "../components/Navbar";
-import MatrixRain from "../components/MatrixRain";
-
-import Hero from "../components/Hero";
-import About from "../components/About";
-
-import SocDashboardPro from "../components/SocDashboardPro";
-import Skills from "../components/Skills";
-
-import CaseFiles from "../components/CaseFiles";
-
-import InteractiveTerminal from "../components/InteractiveTerminal";
-
-import ThreatFeed from "../components/ThreatFeed";
-
-import AttackGlobe from "../components/AttackGlobe";
-
-import CertificationTracker from "../components/CertificationTracker";
-
-import Timeline from "../components/Timeline";
-
-import MissionControl from "../components/MissionControl";
-
-import Contact from "../components/Contact";
-
-import Footer from "../components/Footer";
-
-import ResumeCenter from "../components/ResumeCenter";
+import Navbar from "@/archive/components/layout/Navbar";
+import Background from "@/archive/components/layout/Background";
+import Hero from "@/archive/components/Hero/Hero";
+import About from "@/archive/components/sections/About";
+import Skills from "@/archive/components/sections/Skills";
+import Certifications from "@/archive/components/sections/Certifications";
+import Projects from "@/archive/components/sections/Projects";
+import Timeline from "@/archive/components/sections/Timeline";
+import Github from "@/archive/components/sections/GithubSection";
+import Contact from "@/archive/components/sections/Contact";
 
 export default function Home() {
   return (
     <>
-      <MatrixRain />
-
+      <Background />
       <Navbar />
 
-      <Hero />
+      <main className="relative z-10 pt-24">
+        <Hero />
 
-      <About />
+        <section className="mx-auto max-w-7xl px-6 py-20 md:py-24 lg:py-28">
+          <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+            <About />
+            <div className="rounded-3xl border border-slate-800 bg-[#0F172A]/80 p-8 shadow-[0_0_0_1px_rgba(255,255,255,0.02)_inset]">
+              <p className="text-sm uppercase tracking-[0.3em] text-cyan-400">
+                Core Focus
+              </p>
+              <h3 className="mt-4 text-2xl font-semibold text-white">
+                Secure systems, thoughtful engineering, and reliable delivery.
+              </h3>
+              <p className="mt-5 text-lg leading-8 text-slate-400">
+                I build defense-minded applications, automate security
+                workflows, and create polished digital experiences with a strong
+                emphasis on clarity, performance, and maintainability.
+              </p>
+            </div>
+          </div>
+        </section>
 
-      <SocDashboardPro />
+        <section className="mx-auto max-w-7xl px-6 py-8 md:py-10">
+          <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+            <Skills />
+            <Certifications />
+          </div>
+        </section>
 
-      <Skills />
-
-      <CaseFiles />
-
-      <InteractiveTerminal />
-
-      <ThreatFeed />
-
-      <AttackGlobe />
-
-      <CertificationTracker />
-
-      <Timeline />
-
-      <MissionControl />
-
-      <ResumeCenter />
-
-      <Contact />
-
-      <Footer />
+        <Projects />
+        <Timeline />
+        <Github />
+        <Contact />
+      </main>
     </>
   );
 }

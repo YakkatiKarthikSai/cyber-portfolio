@@ -1,81 +1,811 @@
 @import "tailwindcss";
 
-html {
-  scroll-behavior: smooth;
+:root{
+
+  --bg:#04070d;
+  --bg2:#09111d;
+
+  --green:#00ff9d;
+  --cyan:#00d4ff;
+  --purple:#8b5cf6;
+  --yellow:#ffd166;
+
+  --border:rgba(0,255,157,.15);
+
 }
 
-:root {
-  --bg: #111827;
-  --card: #00ff9d;
-  --primary: #00ff9d;
-  --secondary: #00d4ff;
-  --accent: #7c3aed;
-  --text: #f8fafc;
+*{
+
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+
 }
 
-body {
-  background: var(--bg);
-  color: var(--text);
-  overflow-x: hidden;
+html{
+
+  scroll-behavior:smooth;
+
 }
 
-/* Cyber Grid */
+body{
 
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
+  background:
+  radial-gradient(circle at top right,#00394a40,transparent 40%),
+  radial-gradient(circle at bottom left,#003b2840,transparent 40%),
+  linear-gradient(180deg,var(--bg),var(--bg2));
 
-  background-image:
-    linear-gradient(
-      rgba(0,255,157,0.05) 1px,
-      transparent 1px
-    ),
-    linear-gradient(
-      90deg,
-      rgba(0,255,157,0.05) 1px,
-      transparent 1px
-    );
+  color:white;
 
-  background-size: 50px 50px;
+  font-family:
+  Inter,
+  sans-serif;
 
-  pointer-events: none;
+  overflow-x:hidden;
 
-  z-index: -1;
 }
 
 /* Scrollbar */
 
-::-webkit-scrollbar {
-  width: 8px;
+::-webkit-scrollbar{
+
+  width:10px;
+
 }
 
-::-webkit-scrollbar-track {
-  background: #050816;
+::-webkit-scrollbar-track{
+
+  background:#050816;
+
 }
 
-::-webkit-scrollbar-thumb {
-  background: #00ff9d;
-  border-radius: 10px;
+::-webkit-scrollbar-thumb{
+
+  background:linear-gradient(
+  var(--green),
+  var(--cyan));
+
+  border-radius:20px;
+
 }
 
-/* Text Selection */
+::-webkit-scrollbar-thumb:hover{
 
-::selection {
-  background: #00ff9d;
-  color: black;
+  background:var(--green);
+
 }
 
-/* Smooth Hover */
+/* Selection */
 
-* {
+::selection{
+
+  background:var(--green);
+  color:black;
+
+}
+
+/* Links */
+
+a{
+
+  text-decoration:none;
+
+}
+
+/* Images */
+
+img{
+
+  display:block;
+  max-width:100%;
+
+}
+
+/* Sections */
+
+section{
+
+  position:relative;
+
+}
+/* ===========================
+   Glass Cards
+=========================== */
+
+.glow-card{
+
+  position:relative;
+
+  background:rgba(15,23,42,.65);
+
+  backdrop-filter:blur(16px);
+
+  -webkit-backdrop-filter:blur(16px);
+
+  border:1px solid rgba(0,255,157,.18);
+
+  border-radius:22px;
+
+  transition:all .35s ease;
+
+  overflow:hidden;
+
+}
+
+.glow-card::before{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  background:linear-gradient(
+  135deg,
+  rgba(0,255,157,.05),
+  rgba(0,212,255,.04),
+  rgba(139,92,246,.05));
+
+  opacity:0;
+
+  transition:.35s;
+
+}
+
+.glow-card:hover{
+
+  transform:translateY(-6px);
+
+  border-color:rgba(0,255,157,.45);
+
+  box-shadow:
+
+  0 0 18px rgba(0,255,157,.15),
+
+  0 0 40px rgba(0,212,255,.08),
+
+  inset 0 0 30px rgba(255,255,255,.015);
+
+}
+
+.glow-card:hover::before{
+
+  opacity:1;
+
+}
+
+/* ===========================
+   Neon Text
+=========================== */
+
+.glow-text{
+
+  color:var(--green);
+
+  text-shadow:
+
+  0 0 8px rgba(0,255,157,.6),
+
+  0 0 22px rgba(0,255,157,.45),
+
+  0 0 42px rgba(0,255,157,.25);
+
+}
+
+/* ===========================
+   Dashboard Metrics
+=========================== */
+
+.metric-title{
+
+  font-size:.72rem;
+
+  letter-spacing:.28em;
+
+  text-transform:uppercase;
+
+  color:#7dd3fc;
+
+  font-weight:700;
+
+}
+
+.metric-value{
+
+  margin-top:.45rem;
+
+  font-size:2.5rem;
+
+  font-weight:900;
+
+  color:white;
+
+  line-height:1;
+
+}
+
+/* ===========================
+   Status Dot
+=========================== */
+
+.online-dot{
+
+  width:12px;
+
+  height:12px;
+
+  border-radius:50%;
+
+  background:var(--green);
+
+  box-shadow:
+
+  0 0 12px var(--green),
+
+  0 0 25px var(--green);
+
+  animation:pulseDot 1.6s infinite;
+
+}
+
+@keyframes pulseDot{
+
+  0%{
+
+    transform:scale(.9);
+
+    opacity:.8;
+
+  }
+
+  50%{
+
+    transform:scale(1.2);
+
+    opacity:1;
+
+  }
+
+  100%{
+
+    transform:scale(.9);
+
+    opacity:.8;
+
+  }
+
+}
+
+/* ===========================
+   Dashboard Labels
+=========================== */
+
+.cyber-label{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  gap:.5rem;
+
+  padding:.45rem 1rem;
+
+  border-radius:999px;
+
+  background:rgba(0,255,157,.08);
+
+  border:1px solid rgba(0,255,157,.18);
+
+  color:var(--green);
+
+  font-size:.8rem;
+
+  font-weight:700;
+
+  letter-spacing:.08em;
+
+}
+/* ==========================================
+   Cyber Buttons
+========================================== */
+
+.cyber-btn{
+
+  display:inline-flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  padding:.9rem 1.8rem;
+
+  border-radius:14px;
+
+  font-weight:700;
+
+  transition:all .3s ease;
+
+  cursor:pointer;
+
+  border:1px solid transparent;
+
+}
+
+.cyber-btn-primary{
+
+  background:linear-gradient(
+  135deg,
+  var(--green),
+  var(--cyan));
+
+  color:#03120d;
+
+  box-shadow:
+  0 0 20px rgba(0,255,157,.25);
+
+}
+
+.cyber-btn-primary:hover{
+
+  transform:translateY(-3px);
+
+  box-shadow:
+  0 0 30px rgba(0,255,157,.45);
+
+}
+
+.cyber-btn-outline{
+
+  border:1px solid rgba(0,255,157,.25);
+
+  background:rgba(255,255,255,.03);
+
+  color:white;
+
+}
+
+.cyber-btn-outline:hover{
+
+  background:rgba(0,255,157,.12);
+
+  border-color:var(--green);
+
+  color:var(--green);
+
+}
+
+/* ==========================================
+   Animated Borders
+========================================== */
+
+.cyber-border{
+
+  position:relative;
+
+}
+
+.cyber-border::after{
+
+  content:"";
+
+  position:absolute;
+
+  inset:0;
+
+  border-radius:inherit;
+
+  padding:1px;
+
+  background:linear-gradient(
+  90deg,
+  transparent,
+  var(--green),
+  var(--cyan),
+  transparent);
+
+  /* Use both vendor-prefixed and standard mask properties for compatibility */
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+
+  /* Composite modes: -webkit-mask-composite for WebKit, mask-composite for standard */
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  opacity:.45;
+
+}
+
+/* ==========================================
+   Background Grid
+========================================== */
+
+.cyber-grid{
+
+  background-image:
+
+  linear-gradient(
+  rgba(255,255,255,.03) 1px,
+  transparent 1px),
+
+  linear-gradient(
+  90deg,
+  rgba(255,255,255,.03) 1px,
+  transparent 1px);
+
+  background-size:40px 40px;
+
+}
+
+/* ==========================================
+   Floating Animation
+========================================== */
+
+.float{
+
+  animation:float 6s ease-in-out infinite;
+
+}
+
+@keyframes float{
+
+  0%{
+
+    transform:translateY(0);
+
+  }
+
+  50%{
+
+    transform:translateY(-10px);
+
+  }
+
+  100%{
+
+    transform:translateY(0);
+
+  }
+
+}
+
+/* ==========================================
+   Fade Up
+========================================== */
+
+.fade-up{
+
+  animation:fadeUp .8s ease forwards;
+
+}
+
+@keyframes fadeUp{
+
+  from{
+
+    opacity:0;
+
+    transform:translateY(20px);
+
+  }
+
+  to{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+  }
+
+}
+
+/* ==========================================
+   Neon Divider
+========================================== */
+
+.cyber-divider{
+
+  height:1px;
+
+  width:100%;
+
+  background:linear-gradient(
+  90deg,
+  transparent,
+  var(--green),
+  var(--cyan),
+  transparent);
+
+  opacity:.5;
+
+}
+/* ==========================================
+   Animated Background Glow
+========================================== */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  background:
+
+  radial-gradient(
+  circle at 15% 20%,
+  rgba(0,255,157,.08),
+  transparent 28%),
+
+  radial-gradient(
+  circle at 85% 15%,
+  rgba(0,212,255,.08),
+  transparent 28%),
+
+  radial-gradient(
+  circle at 50% 90%,
+  rgba(139,92,246,.08),
+  transparent 30%);
+
+  animation:backgroundShift 20s linear infinite;
+
+  z-index:-2;
+
+}
+
+@keyframes backgroundShift{
+
+  0%{
+
+    transform:translate(0,0);
+
+  }
+
+  50%{
+
+    transform:translate(20px,-20px);
+
+  }
+
+  100%{
+
+    transform:translate(0,0);
+
+  }
+
+}
+
+/* ==========================================
+   Neon Pulse
+========================================== */
+
+.pulse-glow{
+
+  animation:pulseGlow 2.5s infinite;
+
+}
+
+@keyframes pulseGlow{
+
+  0%{
+
+    box-shadow:0 0 0 rgba(0,255,157,0);
+
+  }
+
+  50%{
+
+    box-shadow:
+
+    0 0 15px rgba(0,255,157,.35),
+
+    0 0 35px rgba(0,212,255,.18);
+
+  }
+
+  100%{
+
+    box-shadow:0 0 0 rgba(0,255,157,0);
+
+  }
+
+}
+
+/* ==========================================
+   Terminal Cursor
+========================================== */
+
+.terminal-cursor::after{
+
+  content:"_";
+
+  color:var(--green);
+
+  margin-left:4px;
+
+  animation:blink 1s infinite;
+
+}
+
+@keyframes blink{
+
+  50%{
+
+    opacity:0;
+
+  }
+
+}
+
+/* ==========================================
+   Utility Classes
+========================================== */
+
+.text-gradient{
+
+  background:linear-gradient(
+  90deg,
+  var(--green),
+  var(--cyan),
+  var(--purple));
+
+  -webkit-background-clip:text;
+
+  -webkit-text-fill-color:transparent;
+
+  background-clip:text;
+
+}
+
+.border-gradient{
+
+  border:1px solid rgba(0,255,157,.2);
+
+}
+
+.shadow-neon{
+
+  box-shadow:
+
+  0 0 20px rgba(0,255,157,.18),
+
+  0 0 40px rgba(0,212,255,.08);
+
+}
+
+/* ==========================================
+   Responsive
+========================================== */
+
+@media (max-width:1024px){
+
+  .metric-value{
+
+    font-size:2rem;
+
+  }
+
+}
+
+@media (max-width:768px){
+
+  h1{
+
+    font-size:3rem!important;
+
+  }
+
+  h2{
+
+    font-size:2rem!important;
+
+  }
+
+  section{
+
+    padding-top:5rem;
+
+    padding-bottom:5rem;
+
+  }
+
+  .glow-card{
+
+    border-radius:18px;
+
+  }
+
+  .cyber-btn{
+
+    width:100%;
+
+  }
+
+}
+
+@media (max-width:640px){
+
+  body{
+
+    font-size:14px;
+
+  }
+
+  .metric-value{
+
+    font-size:1.7rem;
+
+  }
+
+}
+
+/* ==========================================
+   Smooth Transitions
+========================================== */
+
+button,
+a,
+input{
+
   transition:
-    background-color 0.3s,
-    border-color 0.3s,
-    color 0.3s;
+
+  background .25s ease,
+
+  color .25s ease,
+
+  border-color .25s ease,
+
+  transform .25s ease,
+
+  box-shadow .25s ease;
+
 }
 
-body {
-  background: #050816;
-  color: white;
+/* ==========================================
+   Performance
+========================================== */
+
+.glow-card,
+.cyber-btn,
+.online-dot{
+
+  will-change:transform;
+
+}
+.panel{
+
+background:#0b1220;
+
+border:1px solid #1b2b45;
+
+border-radius:22px;
+
+padding:28px;
+
+position:relative;
+
+overflow:hidden;
+
+box-shadow:
+
+0 0 0 1px rgba(255,255,255,.02),
+
+0 20px 50px rgba(0,0,0,.35);
+
+transition:.3s;
+
+}
+
+.panel:hover{
+
+transform:translateY(-5px);
+
+border-color:#22c55e;
+
+box-shadow:
+
+0 0 30px rgba(34,197,94,.15);
+
 }
